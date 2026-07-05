@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Друк — Церква ЄХБ, Тонгерен</title>
+<meta name="description" content="Замовлення друку для потреб церкви: листівки, оголошення, матеріали. Церква ЄХБ у Тонгерені.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.print-hero{background:var(--ink);color:#fff;text-align:center;padding:3.5rem 1.25rem}
+.print-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,4vw,2.2rem);margin:1.4rem auto .8rem}
+.print-hero p{color:#C9CFDD;max-width:46ch;margin:0 auto}
+.print-hero .rule{width:72px;height:1px;background:var(--gold);margin:0 auto}
+.tg-btn{display:inline-flex;align-items:center;gap:.6rem;margin-top:2.2rem;font-family:var(--sans);font-weight:600;font-size:1.05rem;color:var(--ink);background:#fff;text-decoration:none;padding:.9rem 2rem;border-radius:4px}
+.tg-btn:hover{background:var(--paper)}
+.tg-btn svg{width:22px;height:22px}
+.steps{counter-reset:s}
+.step{display:flex;gap:1.1rem;align-items:flex-start;padding:1.2rem 0;border-bottom:1px solid #DDD5C2}
+.step:last-child{border-bottom:none}
+.step::before{counter-increment:s;content:counter(s);flex-shrink:0;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--ink);color:var(--gold);font-family:var(--serif);font-size:1.15rem;display:flex;align-items:center;justify-content:center}
+.step h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--ink);margin-bottom:.25rem}
+.step p{margin:0;color:var(--text-soft)}
+.hint{background:var(--paper-deep);border-left:3px solid var(--gold);padding:1rem 1.2rem;border-radius:0 4px 4px 0;margin-top:2rem;color:var(--text-soft)}
+.back-link{display:inline-block;margin-top:2.5rem;color:var(--ink);font-weight:600;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="../">Церква ЄХБ · Тонгерен</a>
+  </div>
+</header>
+
+<div class="print-hero">
+  <div class="rule"></div>
+  <h1>Друк для церкви</h1>
+  <p>Листівки, оголошення, матеріали для служінь — надішліть файл, і ми надрукуємо.</p>
+  <a class="tg-btn" href="https://t.me/ehbprint_bot" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+    Замовити друк у Telegram
+  </a>
+</div>
+
+<section>
+  <div class="inner">
+    <p class="eyebrow">Як це працює</p>
+    <h2>Три простих кроки</h2>
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h3>Відкрийте бота</h3>
+          <p>Натисніть кнопку вище — відкриється Telegram. Натисніть «Start».</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Дайте відповіді на кілька запитань</h3>
+          <p>Бот запитає: що друкуємо (файл), скільки копій, одно- чи двосторонній друк, чорно-білий чи кольоровий, до якої дати потрібно.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Заберіть готове</h3>
+          <p>Ваша заявка потрапить до відповідального за друк. Ми повідомимо, коли все буде готово.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <strong>Порада:</strong> найкраще надсилати файли у форматі PDF — так надруковане виглядатиме точно так, як у вас на екрані. Якщо надсилаєте Word — перевірте перед відправленням, що нічого не з'їхало.
+    </div>
+
+    <a class="back-link" href="../">← На головну</a>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  <p>Церква євангельських християн-баптистів (МСЦ ЄХБ) · Тонгерен, Бельгія</p>
+</footer>
+
+</body>
+</html>
