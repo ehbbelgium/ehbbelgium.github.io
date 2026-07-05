@@ -26,63 +26,254 @@
 .hint{background:var(--paper-deep);border-left:3px solid var(--gold);padding:1rem 1.2rem;border-radius:0 4px 4px 0;margin-top:2rem;color:var(--text-soft)}
 .back-link{display:inline-block;margin-top:2.5rem;color:var(--ink);font-weight:600;text-decoration:none}
 .back-link:hover{text-decoration:underline}
+.or-rule{display:flex;align-items:center;gap:1rem;margin:2.5rem 0 2rem;color:var(--text-soft);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.or-rule::before,.or-rule::after{content:"";flex:1;height:1px;background:#DDD5C2}
+form{display:grid;gap:1.3rem}
+form label{display:block;font-weight:600;color:var(--ink);font-size:.95rem}
+form input[type=text],form input[type=number],form textarea{display:block;width:100%;margin-top:.4rem;padding:.65rem .8rem;font:inherit;font-weight:400;border:1px solid #CFC7B2;border-radius:4px;background:#fff;color:var(--text)}
+form input:focus,form textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+form input[type=file]{display:block;margin-top:.4rem;font-weight:400}
+form small{display:block;font-weight:400;color:var(--text-soft);margin-top:.3rem}
+fieldset{border:1px solid #DDD5C2;border-radius:4px;padding:.8rem 1rem}
+legend{font-weight:600;color:var(--ink);font-size:.95rem;padding:0 .4rem}
+.radio{display:inline-flex!important;align-items:center;gap:.4rem;margin:.2rem 1.2rem .2rem 0;font-weight:400!important;color:var(--text)!important}
+#sendBtn{font:inherit;font-weight:600;color:#fff;background:var(--ink);border:none;border-radius:4px;padding:.85rem 1.6rem;cursor:pointer}
+#sendBtn:hover{background:#24365E}
+#sendBtn:disabled{opacity:.6;cursor:wait}
+#formMsg{margin:0;font-weight:600}
+#formMsg.ok{color:#2E6B3E}
+#formMsg.err{color:#8C2F2F}
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <a class="brand" href="../">Церква ЄХБ · Тонгерен</a>
+    <a class="brand" href="../">
+      <span lang-block="uk">Церква ЄХБ · Тонгерен</span>
+      <span lang-block="ru">Церковь ЕХБ · Тонгерен</span>
+      <span lang-block="nl">Baptistengemeente · Tongeren</span>
+    </a>
+    <nav class="lang-switch" aria-label="Мова / Язык / Taal">
+      <button type="button" data-setlang="uk" aria-pressed="true">УКР</button>
+      <button type="button" data-setlang="ru" aria-pressed="false">РУС</button>
+      <button type="button" data-setlang="nl" aria-pressed="false">NL</button>
+    </nav>
   </div>
 </header>
 
 <div class="print-hero">
   <div class="rule"></div>
-  <h1>Друк для церкви</h1>
-  <p>Листівки, оголошення, матеріали для служінь — надішліть файл, і ми надрукуємо.</p>
+  <h1>
+    <span lang-block="uk">Друк для церкви</span>
+    <span lang-block="ru">Печать для церкви</span>
+    <span lang-block="nl">Drukwerk voor de gemeente</span>
+  </h1>
+  <p>
+    <span lang-block="uk">Листівки, оголошення, матеріали для служінь — надішліть файл, і ми надрукуємо.</span>
+    <span lang-block="ru">Листовки, объявления, материалы для служений — отправьте файл, и мы напечатаем.</span>
+    <span lang-block="nl">Flyers, aankondigingen, materialen — stuur uw bestand en wij drukken het.</span>
+  </p>
   <a class="tg-btn" href="https://t.me/ehbprint_bot" rel="noopener">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-    Замовити друк у Telegram
+    <span lang-block="uk">Замовити друк у Telegram</span>
+    <span lang-block="ru">Заказать печать в Telegram</span>
+    <span lang-block="nl">Aanvragen via Telegram</span>
   </a>
 </div>
 
 <section>
   <div class="inner">
-    <p class="eyebrow">Як це працює</p>
-    <h2>Три простих кроки</h2>
+    <p class="eyebrow">
+      <span lang-block="uk">Як це працює</span>
+      <span lang-block="ru">Как это работает</span>
+      <span lang-block="nl">Hoe het werkt</span>
+    </p>
+    <h2>
+      <span lang-block="uk">Три простих кроки</span>
+      <span lang-block="ru">Три простых шага</span>
+      <span lang-block="nl">Drie eenvoudige stappen</span>
+    </h2>
     <div class="steps">
       <div class="step">
         <div>
-          <h3>Відкрийте бота</h3>
-          <p>Натисніть кнопку вище — відкриється Telegram. Натисніть «Start».</p>
+          <h3><span lang-block="uk">Відкрийте бота</span><span lang-block="ru">Откройте бота</span><span lang-block="nl">Open de bot</span></h3>
+          <p>
+            <span lang-block="uk">Натисніть кнопку вище — відкриється Telegram. Натисніть «Start».</span>
+            <span lang-block="ru">Нажмите кнопку выше — откроется Telegram. Нажмите «Start».</span>
+            <span lang-block="nl">Klik op de knop hierboven — Telegram opent. Druk op "Start".</span>
+          </p>
         </div>
       </div>
       <div class="step">
         <div>
-          <h3>Дайте відповіді на кілька запитань</h3>
-          <p>Бот запитає: що друкуємо (файл), скільки копій, одно- чи двосторонній друк, чорно-білий чи кольоровий, до якої дати потрібно.</p>
+          <h3><span lang-block="uk">Дайте відповіді на кілька запитань</span><span lang-block="ru">Ответьте на несколько вопросов</span><span lang-block="nl">Beantwoord enkele vragen</span></h3>
+          <p>
+            <span lang-block="uk">Бот запитає: що друкуємо (файл), скільки копій, одно- чи двосторонній друк, чорно-білий чи кольоровий, до якої дати потрібно.</span>
+            <span lang-block="ru">Бот спросит: что печатаем (файл), сколько копий, одно- или двусторонняя печать, чёрно-белая или цветная, к какой дате нужно.</span>
+            <span lang-block="nl">De bot vraagt: welk bestand, hoeveel kopieën, enkel- of dubbelzijdig, zwart-wit of kleur, en tegen wanneer.</span>
+          </p>
         </div>
       </div>
       <div class="step">
         <div>
-          <h3>Заберіть готове</h3>
-          <p>Ваша заявка потрапить до відповідального за друк. Ми повідомимо, коли все буде готово.</p>
+          <h3><span lang-block="uk">Заберіть готове</span><span lang-block="ru">Заберите готовое</span><span lang-block="nl">Haal het op</span></h3>
+          <p>
+            <span lang-block="uk">Ваша заявка потрапить до відповідального за друк. Ми повідомимо, коли все буде готово.</span>
+            <span lang-block="ru">Ваша заявка попадёт к ответственному за печать. Мы сообщим, когда всё будет готово.</span>
+            <span lang-block="nl">Uw aanvraag gaat naar de verantwoordelijke. We laten weten wanneer alles klaar is.</span>
+          </p>
         </div>
       </div>
     </div>
 
     <div class="hint">
-      <strong>Порада:</strong> найкраще надсилати файли у форматі PDF — так надруковане виглядатиме точно так, як у вас на екрані. Якщо надсилаєте Word — перевірте перед відправленням, що нічого не з'їхало.
+      <strong><span lang-block="uk">Порада:</span><span lang-block="ru">Совет:</span><span lang-block="nl">Tip:</span></strong>
+      <span lang-block="uk">найкраще надсилати файли у форматі PDF — так надруковане виглядатиме точно так, як у вас на екрані. Якщо надсилаєте Word — перевірте перед відправленням, що нічого не з'їхало.</span>
+      <span lang-block="ru">лучше всего отправлять файлы в формате PDF — так напечатанное будет выглядеть точно как у вас на экране. Если отправляете Word — проверьте перед отправкой, что ничего не съехало.</span>
+      <span lang-block="nl">stuur bij voorkeur PDF-bestanden — dan ziet de afdruk er precies zo uit als op uw scherm.</span>
     </div>
 
-    <a class="back-link" href="../">← На головну</a>
+    <div class="or-rule">
+      <span>
+        <span lang-block="uk">або заповніть форму</span>
+        <span lang-block="ru">или заполните форму</span>
+        <span lang-block="nl">of vul het formulier in</span>
+      </span>
+    </div>
+
+    <form id="printForm">
+      <label>
+        <span lang-block="uk">Ваше ім'я *</span>
+        <span lang-block="ru">Ваше имя *</span>
+        <span lang-block="nl">Uw naam *</span>
+        <input type="text" name="name" required maxlength="100">
+      </label>
+      <label>
+        <span lang-block="uk">Файл для друку *</span>
+        <span lang-block="ru">Файл для печати *</span>
+        <span lang-block="nl">Bestand *</span>
+        <input type="file" name="file" required>
+        <small>
+          <span lang-block="uk">PDF — найкраще. До 45 МБ.</span>
+          <span lang-block="ru">PDF — лучше всего. До 45 МБ.</span>
+          <span lang-block="nl">PDF heeft de voorkeur. Max. 45 MB.</span>
+        </small>
+      </label>
+      <label>
+        <span lang-block="uk">Кількість копій *</span>
+        <span lang-block="ru">Количество копий *</span>
+        <span lang-block="nl">Aantal kopieën *</span>
+        <input type="number" name="copies" required min="1" max="5000">
+      </label>
+      <fieldset>
+        <legend><span lang-block="uk">Друк</span><span lang-block="ru">Печать</span><span lang-block="nl">Afdruk</span></legend>
+        <label class="radio"><input type="radio" name="sides" value="Односторонняя" checked>
+          <span lang-block="uk">Односторонній</span><span lang-block="ru">Односторонняя</span><span lang-block="nl">Enkelzijdig</span></label>
+        <label class="radio"><input type="radio" name="sides" value="Двусторонняя">
+          <span lang-block="uk">Двосторонній</span><span lang-block="ru">Двусторонняя</span><span lang-block="nl">Dubbelzijdig</span></label>
+      </fieldset>
+      <fieldset>
+        <legend><span lang-block="uk">Колір</span><span lang-block="ru">Цвет</span><span lang-block="nl">Kleur</span></legend>
+        <label class="radio"><input type="radio" name="color" value="Ч/Б" checked>
+          <span lang-block="uk">Чорно-білий</span><span lang-block="ru">Чёрно-белая</span><span lang-block="nl">Zwart-wit</span></label>
+        <label class="radio"><input type="radio" name="color" value="Цветная">
+          <span lang-block="uk">Кольоровий</span><span lang-block="ru">Цветная</span><span lang-block="nl">Kleur</span></label>
+      </fieldset>
+      <fieldset>
+        <legend><span lang-block="uk">Формат</span><span lang-block="ru">Формат</span><span lang-block="nl">Formaat</span></legend>
+        <label class="radio"><input type="radio" name="format" value="A4" checked> A4</label>
+        <label class="radio"><input type="radio" name="format" value="A3"> A3</label>
+        <label class="radio"><input type="radio" name="format" value="A6"> A6</label>
+        <label class="radio"><input type="radio" name="format" value="Визитки">
+          <span lang-block="uk">Візитки</span><span lang-block="ru">Визитки</span><span lang-block="nl">Visitekaartjes</span></label>
+        <label class="radio"><input type="radio" name="format" value="Другое">
+          <span lang-block="uk">Інше (у коментарі)</span><span lang-block="ru">Другое (в комментарии)</span><span lang-block="nl">Anders (in opmerking)</span></label>
+      </fieldset>
+      <label>
+        <span lang-block="uk">До якої дати потрібно</span>
+        <span lang-block="ru">К какой дате нужно</span>
+        <span lang-block="nl">Tegen welke datum</span>
+        <input type="text" name="deadline" maxlength="100">
+      </label>
+      <label>
+        <span lang-block="uk">Кому сказати, що готово? *</span>
+        <span lang-block="ru">Кому сказать, что готово? *</span>
+        <span lang-block="nl">Aan wie doorgeven dat het klaar is? *</span>
+        <input type="text" name="notify" required maxlength="150">
+      </label>
+      <label>
+        <span lang-block="uk">Коментар</span>
+        <span lang-block="ru">Комментарий</span>
+        <span lang-block="nl">Opmerking</span>
+        <textarea name="comment" maxlength="500" rows="3"></textarea>
+      </label>
+      <button type="button" id="sendBtn">
+        <span lang-block="uk">Надіслати заявку</span>
+        <span lang-block="ru">Отправить заявку</span>
+        <span lang-block="nl">Aanvraag versturen</span>
+      </button>
+      <p id="formMsg" role="status"></p>
+    </form>
+
+    <a class="back-link" href="../">
+      <span lang-block="uk">← На головну</span>
+      <span lang-block="ru">← На главную</span>
+      <span lang-block="nl">← Naar de startpagina</span>
+    </a>
   </div>
 </section>
 
 <footer>
   <div class="rule"></div>
-  <p>Церква євангельських християн-баптистів (МСЦ ЄХБ) · Тонгерен, Бельгія</p>
+  <p>
+    <span lang-block="uk">Церква євангельських християн-баптистів (МСЦ ЄХБ) · Тонгерен, Бельгія</span>
+    <span lang-block="ru">Церковь евангельских христиан-баптистов (МСЦ ЕХБ) · Тонгерен, Бельгия</span>
+    <span lang-block="nl">Gemeente van evangelische christenen-baptisten · Tongeren, België</span>
+  </p>
 </footer>
 
+<script src="../script.js"></script>
+<script>
+(function(){
+  var WORKER = 'https://ehb-print-bot.ehbbelgium-8fb.workers.dev/form';
+  var T = {
+    uk: { sending:'Надсилаємо…', send:'Надіслати заявку',
+          ok:'Заявку надіслано! Ми повідомимо, коли все буде готово.',
+          err:'Не вдалося надіслати. Спробуйте ще раз або скористайтеся Telegram.',
+          big:'Файл завеликий (більше 45 МБ). Надішліть через Telegram або зверніться особисто.',
+          net:"Помилка з'єднання. Спробуйте ще раз або скористайтеся Telegram." },
+    ru: { sending:'Отправляем…', send:'Отправить заявку',
+          ok:'Заявка отправлена! Мы сообщим, когда всё будет готово.',
+          err:'Не удалось отправить. Попробуйте ещё раз или воспользуйтесь Telegram.',
+          big:'Файл слишком большой (больше 45 МБ). Отправьте через Telegram или обратитесь лично.',
+          net:'Ошибка соединения. Попробуйте ещё раз или воспользуйтесь Telegram.' },
+    nl: { sending:'Versturen…', send:'Aanvraag versturen',
+          ok:'Aanvraag verzonden! We laten weten wanneer alles klaar is.',
+          err:'Versturen mislukt. Probeer opnieuw of gebruik Telegram.',
+          big:'Bestand te groot (meer dan 45 MB). Gebruik Telegram of neem persoonlijk contact op.',
+          net:'Verbindingsfout. Probeer opnieuw of gebruik Telegram.' }
+  };
+  var t = function(){ return T[document.documentElement.getAttribute('data-lang')] || T.uk; };
+  var btn = document.getElementById('sendBtn');
+  var msg = document.getElementById('formMsg');
+  var form = document.getElementById('printForm');
+  btn.addEventListener('click', async function(){
+    msg.textContent = ''; msg.className = '';
+    if (!form.reportValidity()) return;
+    var f = form.file.files[0];
+    if (f && f.size > 45*1024*1024) { msg.textContent = t().big; msg.className='err'; return; }
+    var label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = t().sending;
+    try {
+      var res = await fetch(WORKER, { method: 'POST', body: new FormData(form) });
+      var data = await res.json();
+      if (data.ok) { form.reset(); msg.textContent = t().ok; msg.className = 'ok'; }
+      else { msg.textContent = t().err; msg.className = 'err'; }
+    } catch(e) { msg.textContent = t().net; msg.className = 'err'; }
+    btn.disabled = false; btn.innerHTML = label;
+  });
+})();
+</script>
 </body>
 </html>
