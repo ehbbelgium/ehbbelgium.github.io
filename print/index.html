@@ -149,17 +149,29 @@ legend{font-weight:600;color:var(--ink);font-size:.95rem;padding:0 .4rem}
         <span lang-block="nl">Uw naam *</span>
         <input type="text" name="name" required maxlength="100">
       </label>
-      <label>
-        <span lang-block="uk">Файл для друку *</span>
-        <span lang-block="ru">Файл для печати *</span>
-        <span lang-block="nl">Bestand *</span>
-        <input type="file" name="file" required>
-        <small>
-          <span lang-block="uk">PDF — найкраще. До 45 МБ.</span>
-          <span lang-block="ru">PDF — лучше всего. До 45 МБ.</span>
-          <span lang-block="nl">PDF heeft de voorkeur. Max. 45 MB.</span>
-        </small>
-      </label>
+      <fieldset>
+        <legend><span lang-block="uk">Що друкуємо *</span><span lang-block="ru">Что печатаем *</span><span lang-block="nl">Wat drukken we *</span></legend>
+        <label class="radio"><input type="radio" name="mode" value="file" checked>
+          <span lang-block="uk">У мене є файл</span><span lang-block="ru">У меня есть файл</span><span lang-block="nl">Ik heb een bestand</span></label>
+        <label class="radio"><input type="radio" name="mode" value="text">
+          <span lang-block="uk">У мене просто текст</span><span lang-block="ru">У меня просто текст</span><span lang-block="nl">Ik heb alleen tekst</span></label>
+        <div id="fileBox" style="margin-top:.8rem">
+          <input type="file" name="file">
+          <small>
+            <span lang-block="uk">PDF — найкраще. До 45 МБ.</span>
+            <span lang-block="ru">PDF — лучше всего. До 45 МБ.</span>
+            <span lang-block="nl">PDF heeft de voorkeur. Max. 45 MB.</span>
+          </small>
+        </div>
+        <div id="textBox" style="display:none;margin-top:.8rem">
+          <textarea name="text" maxlength="100000" rows="8"></textarea>
+          <small>
+            <span lang-block="uk">Вставте або наберіть текст — ми самі зробимо з нього PDF для друку.</span>
+            <span lang-block="ru">Вставьте или наберите текст — мы сами сделаем из него PDF для печати.</span>
+            <span lang-block="nl">Plak of typ de tekst — wij maken er zelf een PDF van.</span>
+          </small>
+        </div>
+      </fieldset>
       <label>
         <span lang-block="uk">Кількість копій *</span>
         <span lang-block="ru">Количество копий *</span>
@@ -258,11 +270,30 @@ legend{font-weight:600;color:var(--ink);font-size:.95rem;padding:0 .4rem}
   var btn = document.getElementById('sendBtn');
   var msg = document.getElementById('formMsg');
   var form = document.getElementById('printForm');
+  var modeRadios = form.querySelectorAll('input[name=mode]');
+  var fileBox = document.getElementById('fileBox');
+  var textBox = document.getElementById('textBox');
+  function applyMode(){
+    var m = form.mode.value;
+    fileBox.style.display = m === 'file' ? '' : 'none';
+    textBox.style.display = m === 'text' ? '' : 'none';
+  }
+  modeRadios.forEach(function(r){ r.addEventListener('change', applyMode); });
+  var T2 = {
+    uk: { nofile:'Оберіть файл для друку.', notext:'Введіть текст для друку.' },
+    ru: { nofile:'Выберите файл для печати.', notext:'Введите текст для печати.' },
+    nl: { nofile:'Kies een bestand.', notext:'Voer de tekst in.' }
+  };
+  var t2 = function(){ return T2[document.documentElement.getAttribute('data-lang')] || T2.uk; };
   btn.addEventListener('click', async function(){
     msg.textContent = ''; msg.className = '';
     if (!form.reportValidity()) return;
+    var isText = form.mode.value === 'text';
     var f = form.file.files[0];
-    if (f && f.size > 45*1024*1024) { msg.textContent = t().big; msg.className='err'; return; }
+    if (!isText && !f) { msg.textContent = t2().nofile; msg.className='err'; return; }
+    if (isText && form.text.value.trim().length < 3) { msg.textContent = t2().notext; msg.className='err'; return; }
+    if (!isText && f && f.size > 45*1024*1024) { msg.textContent = t().big; msg.className='err'; return; }
+    if (isText) { form.file.value = ''; }
     var label = btn.innerHTML;
     btn.disabled = true; btn.textContent = t().sending;
     try {
